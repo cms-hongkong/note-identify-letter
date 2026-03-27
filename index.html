@@ -76,7 +76,7 @@
             touch-action: none;
         }
 
-        /* 全新的字母按鈕區域 */
+        /* 字母按鈕區域 */
         #letter-buttons {
             display: flex;
             justify-content: center;
@@ -293,7 +293,10 @@
         ctx.fillStyle = "#5B5B5B";
         ctx.font = `${s * 10.546875}px Arial`;
         ctx.textBaseline = "middle";
-        ctx.translate(80, centerY - s * 0.2); 
+        
+        // --- 精確移高 6px (即 s * 0.25) ---
+        // 原本為 centerY - s * 0.2，再減去 s * 0.25 = centerY - s * 0.45
+        ctx.translate(80, centerY - s * 0.45); 
         ctx.scale(0.85, 1); 
         ctx.fillText("𝄞", 0, 0); 
         ctx.restore();
@@ -317,11 +320,9 @@
         if (steps >= 8) { ctx.beginPath(); ctx.moveTo(x-30, centerY-s*4); ctx.lineTo(x+30, centerY-s*4); ctx.stroke(); }
     }
 
-    // 更新處理輸入的邏輯：現在只傳入單一字母 (例如 'C')
     function handleInput(selectedLetter) {
         if (!gameActive) return;
         
-        // 擷取目標音符的第一個字元 (例如 "C4" 變成 "C")
         const correctLetter = targetNote.charAt(0);
 
         if (selectedLetter === correctLetter) {
